@@ -10,10 +10,7 @@ interface BrowserInstallBoxProps {
   installVideoIsPlaceholder?: boolean;
   installVideoDuration: string;
   externalPortals?: ExternalPortalLink[];
-  baleBotHandle: string;
   baleBotUrl: string;
-  trialBadgeLabel: string;
-  trialSummary: string;
 }
 
 const BROWSER_NAMES: Record<BrowserId, string> = {
@@ -30,13 +27,10 @@ export function BrowserInstallBox({
   installVideoIsPlaceholder = false,
   installVideoDuration,
   externalPortals,
-  baleBotHandle,
   baleBotUrl,
-  trialBadgeLabel,
-  trialSummary,
 }: BrowserInstallBoxProps) {
   const defaultBrowser =
-    installTargets.find((t) => !t.isDisabled)?.browser ??
+    installTargets.find((t) => !t.isDisabled || t.directDownload?.isAvailable)?.browser ??
     installTargets[0]?.browser ??
     'chrome';
   const [selectedBrowser, setSelectedBrowser] = useState<BrowserId>(defaultBrowser);
@@ -125,8 +119,8 @@ export function BrowserInstallBox({
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div className="card-surface rounded-3xl border border-border bg-card p-6 lg:col-span-7">
+      <div className="grid grid-cols-1 gap-6">
+        <div className="card-surface rounded-3xl border border-border bg-card p-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-lg font-extrabold text-foreground sm:text-xl">
               دریافت و نصب افزونه {productName} (نسخه دسکتاپ)
@@ -150,6 +144,7 @@ export function BrowserInstallBox({
             {installTargets.map((target) => {
               const isSelected = target.browser === selectedBrowser;
               const isDetected = target.browser === detectedBrowser;
+              const isComingSoon = target.isDisabled && !target.directDownload?.isAvailable;
 
               return (
                 <button
@@ -160,18 +155,18 @@ export function BrowserInstallBox({
                   onClick={() => setSelectedBrowser(target.browser)}
                   className={`flex flex-1 items-center justify-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm ${
                     isSelected
-                      ? target.isDisabled
+                      ? isComingSoon
                         ? 'border border-border bg-card text-foreground shadow-xs'
                         : isPrimary
                           ? 'bg-primary text-primary-foreground shadow-xs'
                           : 'bg-success text-primary-foreground shadow-xs'
-                      : target.isDisabled
+                      : isComingSoon
                         ? 'text-muted-foreground/75 hover:bg-card/70 hover:text-muted-foreground'
                         : 'text-muted-foreground hover:bg-card hover:text-foreground'
                   }`}
                 >
                   <span dir="ltr">{BROWSER_NAMES[target.browser]}</span>
-                  {target.isDisabled ? (
+                  {isComingSoon ? (
                     <span className="rounded bg-muted px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
                       به‌زودی
                     </span>
@@ -199,7 +194,20 @@ export function BrowserInstallBox({
               </p>
 
               <div className="mt-5 flex flex-wrap items-center gap-3">
-                {activeTarget.isDisabled ? (
+                {activeTarget.directDownload?.isAvailable ? (
+                  <button
+                    type="button"
+                    onClick={(e) => openDirectDownload(e.currentTarget)}
+                    className={`inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                      isPrimary ? 'bg-primary' : 'bg-success'
+                    }`}
+                  >
+                    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                      <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    <span>دانلود مستقیم و راهنمای نصب</span>
+                  </button>
+                ) : activeTarget.isDisabled ? (
                   <button
                     type="button"
                     disabled
@@ -238,7 +246,7 @@ export function BrowserInstallBox({
                   </a>
                 )}
 
-                {activeTarget.directDownload && (
+                {activeTarget.directDownload && !activeTarget.directDownload.isAvailable && (
                   <button
                     type="button"
                     onClick={(e) => openDirectDownload(e.currentTarget)}
@@ -293,41 +301,6 @@ export function BrowserInstallBox({
                     : 'کپی لینک صفحه برای ارسال به سیستم مدرسه'}
               </button>
             )}
-          </div>
-        </div>
-
-        <div className="card-surface flex flex-col justify-between rounded-3xl border border-border bg-card p-6 lg:col-span-5">
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-success/30 bg-success/10 px-3 py-1 text-xs font-semibold text-success">
-              <span className="h-1.5 w-1.5 rounded-full bg-success" aria-hidden="true" />
-              {trialBadgeLabel}
-            </span>
-
-            <h3 className="mt-4 text-lg font-extrabold text-foreground">
-              فعال‌سازی تست ۱۰ روزه و استعلام تعرفه در بله
-            </h3>
-
-            <p className="mt-2.5 text-sm leading-[1.85] text-muted-foreground text-pretty">
-              {trialSummary}
-            </p>
-          </div>
-
-          <div className="mt-6 space-y-3 border-t border-border pt-5">
-            <a
-              href={baleBotUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex w-full items-center justify-between rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <span>ورود به ربات بله {productName}</span>
-              <span dir="ltr" className="font-mono text-xs">
-                {baleBotHandle}
-              </span>
-            </a>
-
-            <p className="text-center text-xs text-muted-foreground">
-              دریافت کد تست رایگان، استعلام تعرفه به‌روز و مدیریت دستگاه‌های متصل
-            </p>
           </div>
         </div>
       </div>

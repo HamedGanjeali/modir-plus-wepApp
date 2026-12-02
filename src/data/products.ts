@@ -390,7 +390,7 @@ export const PRODUCTS: ProductDefinition[] = [
     installTargets: [
       {
         browser: 'firefox',
-        label: 'نسخه Mozilla Firefox (به‌زودی)',
+        label: 'نسخه Mozilla Firefox',
         installUrl: 'https://eitaa.com/modir_plus_ir',
         isPlaceholderUrl: true,
         isDisabled: true,
@@ -411,7 +411,7 @@ export const PRODUCTS: ProductDefinition[] = [
       },
       {
         browser: 'edge',
-        label: 'نسخه Microsoft Edge (به‌زودی)',
+        label: 'نسخه Microsoft Edge',
         installUrl: 'https://eitaa.com/modir_plus_ir',
         isPlaceholderUrl: true,
         isDisabled: true,
@@ -432,7 +432,7 @@ export const PRODUCTS: ProductDefinition[] = [
       },
       {
         browser: 'chrome',
-        label: 'نسخه Google Chrome (به‌زودی)',
+        label: 'نسخه Google Chrome',
         installUrl: 'https://eitaa.com/modir_plus_ir',
         isPlaceholderUrl: true,
         isDisabled: true,
