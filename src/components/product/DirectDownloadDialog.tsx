@@ -134,7 +134,7 @@ export function DirectDownloadDialog({
           {pkg.isAvailable && pkg.fileUrl ? (
             <a
               href={pkg.fileUrl}
-              download
+              download={pkg.fileName}
               className={`inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                 isPrimary ? 'bg-primary' : 'bg-success'
               }`}
