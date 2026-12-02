@@ -3,7 +3,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductHero from '../../components/product/ProductHero.astro';
 import BeforeAfterSection from '../../components/product/BeforeAfterSection.astro';
 import { WorkflowScenarioTabs } from '../../components/product/WorkflowScenarioTabs';
-import { ProductLightboxGallery } from '../../components/product/ProductLightboxGallery';
 import { BrowserInstallBox } from '../../components/product/BrowserInstallBox';
 import EitaaTutorialsSection from '../../components/product/EitaaTutorialsSection.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
@@ -96,29 +95,6 @@ const faqSchema = {
           client:visible
         />
       </div>
-    </div>
-  </section>
-
-  <section id="gallery" class="scroll-mt-24 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-14">
-    <div class="max-w-2xl">
-      <span class="inline-flex items-center rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-        نمای واقعی محیط کار
-      </span>
-      <h2 class="mt-2.5 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl text-balance">
-        گالری بخش‌های کلیدی {product.name}
-      </h2>
-      <p class="mt-2 text-sm leading-relaxed text-muted-foreground text-pretty">
-        برای بررسی جزئیات بیشتر، روی هر نما کلیک کنید یا با کلیدهای جهت‌نما بین صفحات جابه‌جا شوید.
-      </p>
-    </div>
-
-    <div class="mt-7">
-      <ProductLightboxGallery
-        productName={product.name}
-        accentTone={product.accentTone}
-        items={product.galleryItems}
-        client:visible
-      />
     </div>
   </section>
 

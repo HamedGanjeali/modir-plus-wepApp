@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { BrowserDownloadTarget, BrowserId, ExternalPortalLink } from '../../data/products';
+import { DirectDownloadDialog } from './DirectDownloadDialog';
 
 interface BrowserInstallBoxProps {
   productName: string;
@@ -42,6 +43,8 @@ export function BrowserInstallBox({
   const [detectedBrowser, setDetectedBrowser] = useState<BrowserId | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [copyState, setCopyState] = useState<'idle' | 'copied' | 'error'>('idle');
+  const [isDirectDownloadOpen, setIsDirectDownloadOpen] = useState(false);
+  const directDownloadTriggerRef = useRef<HTMLButtonElement | null>(null);
 
   const isPrimary = accentTone === 'primary';
 
@@ -78,6 +81,18 @@ export function BrowserInstallBox({
       setCopyState('error');
       window.setTimeout(() => setCopyState('idle'), 3000);
     }
+  }
+
+  function openDirectDownload(trigger: HTMLButtonElement) {
+    directDownloadTriggerRef.current = trigger;
+    setIsDirectDownloadOpen(true);
+  }
+
+  function closeDirectDownload() {
+    setIsDirectDownloadOpen(false);
+    requestAnimationFrame(() => {
+      directDownloadTriggerRef.current?.focus();
+    });
   }
 
   return (
@@ -223,6 +238,19 @@ export function BrowserInstallBox({
                   </a>
                 )}
 
+                {activeTarget.directDownload && (
+                  <button
+                    type="button"
+                    onClick={(e) => openDirectDownload(e.currentTarget)}
+                    className="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-xs font-semibold text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:text-sm"
+                  >
+                    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                      <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    <span>دانلود مستقیم و راهنمای نصب</span>
+                  </button>
+                )}
+
                 {!installVideoIsPlaceholder ? (
                   <a
                     href={installVideoUrl}
@@ -345,6 +373,15 @@ export function BrowserInstallBox({
             ))}
           </div>
         </div>
+      )}
+      {isDirectDownloadOpen && activeTarget?.directDownload && (
+        <DirectDownloadDialog
+          productName={productName}
+          browserName={BROWSER_NAMES[activeTarget.browser]}
+          accentTone={accentTone}
+          pkg={activeTarget.directDownload}
+          onClose={closeDirectDownload}
+        />
       )}
     </div>
   );

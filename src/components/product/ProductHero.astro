@@ -110,29 +110,9 @@ const isPrimary = product.accentTone === 'primary';
               <path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </a>
-
-          <a
-            href={product.baleBotUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 py-3 text-sm font-semibold text-foreground transition-colors hover:border-primary/45 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <span>شروع ۱۰ روز تست رایگان</span>
-            <span dir="ltr" class="font-mono text-xs text-primary">{product.baleBotHandle}</span>
-          </a>
         </div>
 
         <div class="mt-5 flex flex-wrap items-center gap-4 text-xs font-medium text-muted-foreground">
-          <a
-            href="#gallery"
-            class="inline-flex items-center gap-1 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:rounded"
-          >
-            <span>مشاهده پیش‌نمایش‌ها</span>
-            <svg class="h-3.5 w-3.5 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </a>
-          <span class="text-border" aria-hidden="true">|</span>
           <a
             href={SITE_CONFIG.eitaaHub.url}
             target="_blank"

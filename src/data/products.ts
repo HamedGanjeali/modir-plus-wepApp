@@ -10,6 +10,16 @@ export type ProductUiMockPreset =
   | 'karnameh-attendance-6bell'
   | 'karnameh-parent-chart';
 
+export interface DirectDownloadPackage {
+  /** لینک فایل بسته؛ تا زمان تحویل بسته جدید خالی می‌ماند. */
+  fileUrl: string;
+  fileName: string;
+  version: string;
+  fileSizeLabel?: string;
+  isAvailable: boolean;
+  steps: string[];
+}
+
 export interface BrowserDownloadTarget {
   browser: BrowserId;
   label: string;
@@ -17,6 +27,7 @@ export interface BrowserDownloadTarget {
   isPlaceholderUrl?: boolean;
   isDisabled?: boolean;
   note: string;
+  directDownload?: DirectDownloadPackage;
 }
 
 export interface TutorialItem {
@@ -379,12 +390,23 @@ export const PRODUCTS: ProductDefinition[] = [
     installTargets: [
       {
         browser: 'firefox',
-        label: 'نصب در Mozilla Firefox',
-        installUrl:
-          'https://addons.mozilla.org/en-US/firefox/addon/%DA%A9%D8%A7%D8%B1%D9%86%D8%A7%D9%85%D9%87-%D9%BE%D9%84%D8%A7%D8%B3-karnameh-plus/',
-        isPlaceholderUrl: false,
-        isDisabled: false,
-        note: 'بسته مستقل فایرفاکس با پشتیبانی کامل از IndexedDB آفلاین',
+        label: 'نسخه Mozilla Firefox (به‌زودی)',
+        installUrl: 'https://eitaa.com/modir_plus_ir',
+        isPlaceholderUrl: true,
+        isDisabled: true,
+        note: 'دانلود از فروشگاه فایرفاکس موقتاً غیرفعال شده است؛ به‌زودی بسته نصب مستقیم در همین صفحه قرار می‌گیرد.',
+        directDownload: {
+          fileUrl: '',
+          fileName: 'karnameh-plus-firefox.zip',
+          version: '۱.۲.۱',
+          isAvailable: false,
+          steps: [
+            'فایل بسته فایرفاکس (.xpi یا .zip) را دانلود و در یک پوشه ثابت نگه دارید.',
+            'در صورت دریافت فایل .xpi، آن را به داخل پنجره باز فایرفاکس بکشید و نصب را تایید کنید.',
+            'برای فایل .zip، در نوار آدرس about:debugging#/runtime/this-firefox را باز کرده و Load Temporary Add-on را بزنید.',
+            'برای استفاده همیشگی در دفتر مدرسه، از بسته امضاشده .xpi استفاده کنید و پوشه فایل را جابه‌جا نکنید.',
+          ],
+        },
       },
       {
         browser: 'edge',
@@ -392,7 +414,19 @@ export const PRODUCTS: ProductDefinition[] = [
         installUrl: 'https://eitaa.com/modir_plus_ir',
         isPlaceholderUrl: true,
         isDisabled: true,
-        note: 'نسخه استور Microsoft Edge فعلاً غیرفعال است؛ هم‌اکنون می‌توانید از نسخه Firefox استفاده کنید.',
+        note: 'دانلود از استور Microsoft Edge موقتاً غیرفعال شده است؛ به‌زودی بسته نصب مستقیم در همین صفحه قرار می‌گیرد.',
+        directDownload: {
+          fileUrl: '',
+          fileName: 'karnameh-plus-edge.zip',
+          version: '۱.۲.۱',
+          isAvailable: false,
+          steps: [
+            'فایل فشرده (.zip) بسته Edge را دانلود و در پوشه‌ای ثابت (مثلاً درایو D) استخراج کنید.',
+            'در نوار آدرس Edge عبارت edge://extensions را بنویسید و Developer mode را فعال کنید.',
+            'گزینه Load unpacked را انتخاب کرده و پوشه استخراج‌شده را معرفی کنید.',
+            'آیکون افزونه را در نوار ابزار نمایش دهید و پوشه را پاک نکنید.',
+          ],
+        },
       },
       {
         browser: 'chrome',
@@ -400,7 +434,19 @@ export const PRODUCTS: ProductDefinition[] = [
         installUrl: 'https://eitaa.com/modir_plus_ir',
         isPlaceholderUrl: true,
         isDisabled: true,
-        note: 'انتشار در فروشگاه گوگل کروم فعلاً غیرفعال است؛ هم‌اکنون می‌توانید نسخه Firefox را نصب کنید.',
+        note: 'دانلود از فروشگاه گوگل کروم موقتاً غیرفعال شده است؛ به‌زودی بسته نصب مستقیم در همین صفحه قرار می‌گیرد.',
+        directDownload: {
+          fileUrl: '',
+          fileName: 'karnameh-plus-chrome.zip',
+          version: '۱.۲.۱',
+          isAvailable: false,
+          steps: [
+            'فایل فشرده (.zip) بسته Chrome را دانلود و در پوشه‌ای ثابت استخراج کنید.',
+            'در نوار آدرس کروم عبارت chrome://extensions را وارد کنید و Developer mode را روشن کنید.',
+            'دکمه Load unpacked را بزنید و پوشه استخراج‌شده افزونه را انتخاب کنید.',
+            'پوشه افزونه را پاک نکنید و آیکون آن را در نوار بالای کروم سنجاق کنید.',
+          ],
+        },
       },
     ],
     externalPortals: [
