@@ -40,6 +40,9 @@
 - **`[TASK-PRD-311]` [STATUS: DONE]** انتشار نسخه ۱.۴.۵ کارنامه پلاس:
   - جایگزینی بسته‌های `v1.4.4` با `karnameh-plus-{chrome,edge,firefox}-v1.4.5.zip` در `public/downloads/karnameh-plus/` بدون نگه‌داشتن نسخه قدیمی.
   - به‌روزرسانی نسخه محصول، `directDownload`، حجم فایل، README، HANDOFF و تصاویر OpenGraph به `۱.۴.۵`.
+- **`[TASK-PRD-312]` [STATUS: DONE]** انتشار نسخه ۱.۴.۶ کارنامه پلاس:
+  - جایگزینی بسته‌های `v1.4.5` با `karnameh-plus-{chrome,edge,firefox}-v1.4.6.zip` در `public/downloads/karnameh-plus/` بدون نگه‌داشتن نسخه قدیمی.
+  - به‌روزرسانی نسخه محصول، `directDownload`، حجم فایل، README، HANDOFF و تصاویر OpenGraph به `۱.۴.۶`.
 
 ## معیار پذیرش فاز ۳
 - هر دو مسیر `/products/sida-plus` و `/products/karnameh-plus` به‌طور کامل رندر شوند و تمام جزیره‌های React بدون خطای کنسول کار کنند.
