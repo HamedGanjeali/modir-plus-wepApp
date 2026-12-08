@@ -27,6 +27,7 @@ secrets.json
 
 # Build & Framework Outputs
 dist/
+dist-host/
 out/
 .output/
 .astro/
