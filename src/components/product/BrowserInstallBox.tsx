@@ -64,6 +64,12 @@ export function BrowserInstallBox({
 
   const activeTarget =
     installTargets.find((t) => t.browser === selectedBrowser) ?? installTargets[0];
+  const hasStoreLink = Boolean(
+    activeTarget &&
+      !activeTarget.isDisabled &&
+      !activeTarget.isPlaceholderUrl &&
+      activeTarget.installUrl
+  );
 
   async function handleCopyPageUrl() {
     const pageUrl = window.location.href;
@@ -194,7 +200,21 @@ export function BrowserInstallBox({
               </p>
 
               <div className="mt-5 flex flex-wrap items-center gap-3">
-                {activeTarget.directDownload?.isAvailable ? (
+                {hasStoreLink ? (
+                  <a
+                    href={activeTarget.installUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                      isPrimary ? 'bg-primary' : 'bg-success'
+                    }`}
+                  >
+                    <span>نصب روی {BROWSER_NAMES[activeTarget.browser]}</span>
+                    <svg className="h-4 w-4 rtl:-scale-x-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                      <path d="M7 17 17 7M7 7h10v10" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </a>
+                ) : activeTarget.directDownload?.isAvailable ? (
                   <button
                     type="button"
                     onClick={(e) => openDirectDownload(e.currentTarget)}
@@ -216,7 +236,7 @@ export function BrowserInstallBox({
                   >
                     <span>نصب روی {BROWSER_NAMES[activeTarget.browser]} (به‌زودی)</span>
                   </button>
-                ) : activeTarget.isPlaceholderUrl ? (
+                ) : (
                   <a
                     href={baleBotUrl}
                     target="_blank"
@@ -230,23 +250,9 @@ export function BrowserInstallBox({
                       <path d="M5 12h14m-6-6 6 6-6 6" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
                   </a>
-                ) : (
-                  <a
-                    href={activeTarget.installUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                      isPrimary ? 'bg-primary' : 'bg-success'
-                    }`}
-                  >
-                    <span>نصب روی {BROWSER_NAMES[activeTarget.browser]}</span>
-                    <svg className="h-4 w-4 rtl:-scale-x-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                      <path d="M7 17 17 7M7 7h10v10" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </a>
                 )}
 
-                {activeTarget.directDownload && !activeTarget.directDownload.isAvailable && (
+                {activeTarget.directDownload && (hasStoreLink || !activeTarget.directDownload.isAvailable) && (
                   <button
                     type="button"
                     onClick={(e) => openDirectDownload(e.currentTarget)}

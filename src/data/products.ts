@@ -287,7 +287,7 @@ export const PRODUCTS: ProductDefinition[] = [
     slug: 'karnameh-plus',
     name: 'کارنامه پلاس',
     nameEn: 'Karnameh Plus',
-    version: '۱.۵.۳',
+    version: '۱.۵.۵',
     categoryLabel: 'مدیریت نمرات، کارنامه آنلاین و حضورغیاب متوسطه اول',
     shortTagline: 'استخراج از سیدا، ثبت نمره دبیران، انضباط ۵ زنگی و کارنامه تحلیلی اولیا',
     heroSummary:
@@ -391,15 +391,16 @@ export const PRODUCTS: ProductDefinition[] = [
       {
         browser: 'firefox',
         label: 'نسخه Mozilla Firefox',
-        installUrl: 'https://eitaa.com/modir_plus_ir',
-        isPlaceholderUrl: true,
-        isDisabled: true,
-        note: 'دانلود از فروشگاه فایرفاکس موقتاً غیرفعال است؛ بسته نصب مستقیم نسخه ۱.۵.۳ از دکمه پایین قابل دریافت است.',
+        installUrl:
+          'https://addons.mozilla.org/en-US/firefox/addon/%DA%A9%D8%A7%D8%B1%D9%86%D8%A7%D9%85%D9%87-%D9%BE%D9%84%D8%A7%D8%B3-karnameh-plus/',
+        isPlaceholderUrl: false,
+        isDisabled: false,
+        note: 'نسخه رسمی و امضاشده در فروشگاه افزونه‌های Mozilla Firefox (سازگار از نسخه ۱۰۹ به بالا)؛ بسته نصب مستقیم نسخه ۱.۵.۵ نیز از همین صفحه قابل دریافت است.',
         directDownload: {
-          fileUrl: '/downloads/karnameh-plus/karnameh-plus-firefox-v1.5.3.zip',
-          fileName: 'karnameh-plus-firefox-v1.5.3.zip',
-          version: '۱.۵.۳',
-          fileSizeLabel: '۱٬۹۳۰ کیلوبایت',
+          fileUrl: '/downloads/karnameh-plus/karnameh-plus-firefox-v1.5.5.zip',
+          fileName: 'karnameh-plus-firefox-v1.5.5.zip',
+          version: '۱.۵.۵',
+          fileSizeLabel: '۱٬۹۴۴ کیلوبایت',
           isAvailable: true,
           steps: [
             'فایل بسته فایرفاکس (.xpi یا .zip) را دانلود و در یک پوشه ثابت نگه دارید.',
@@ -412,15 +413,16 @@ export const PRODUCTS: ProductDefinition[] = [
       {
         browser: 'edge',
         label: 'نسخه Microsoft Edge',
-        installUrl: 'https://eitaa.com/modir_plus_ir',
-        isPlaceholderUrl: true,
-        isDisabled: true,
-        note: 'دانلود از استور Microsoft Edge موقتاً غیرفعال است؛ بسته نصب مستقیم نسخه ۱.۵.۳ از دکمه پایین قابل دریافت است.',
+        installUrl:
+          'https://microsoftedge.microsoft.com/addons/detail/kfkfailbechbfilpdhpndmkgdgpigdbf',
+        isPlaceholderUrl: false,
+        isDisabled: false,
+        note: 'نسخه رسمی در فروشگاه افزونه‌های Microsoft Edge؛ بسته نصب مستقیم نسخه ۱.۵.۵ نیز از همین صفحه قابل دریافت است.',
         directDownload: {
-          fileUrl: '/downloads/karnameh-plus/karnameh-plus-edge-v1.5.3.zip',
-          fileName: 'karnameh-plus-edge-v1.5.3.zip',
-          version: '۱.۵.۳',
-          fileSizeLabel: '۱٬۹۳۰ کیلوبایت',
+          fileUrl: '/downloads/karnameh-plus/karnameh-plus-edge-v1.5.5.zip',
+          fileName: 'karnameh-plus-edge-v1.5.5.zip',
+          version: '۱.۵.۵',
+          fileSizeLabel: '۱٬۹۴۴ کیلوبایت',
           isAvailable: true,
           steps: [
             'فایل فشرده (.zip) بسته Edge را دانلود و در پوشه‌ای ثابت (مثلاً درایو D) استخراج کنید.',
@@ -436,12 +438,12 @@ export const PRODUCTS: ProductDefinition[] = [
         installUrl: 'https://eitaa.com/modir_plus_ir',
         isPlaceholderUrl: true,
         isDisabled: true,
-        note: 'دانلود از فروشگاه گوگل کروم موقتاً غیرفعال است؛ بسته نصب مستقیم نسخه ۱.۵.۳ از دکمه پایین قابل دریافت است.',
+        note: 'انتشار در فروشگاه گوگل کروم هنوز فعال نشده است؛ بسته نصب مستقیم نسخه ۱.۵.۵ از همین صفحه قابل دریافت است.',
         directDownload: {
-          fileUrl: '/downloads/karnameh-plus/karnameh-plus-chrome-v1.5.3.zip',
-          fileName: 'karnameh-plus-chrome-v1.5.3.zip',
-          version: '۱.۵.۳',
-          fileSizeLabel: '۱٬۹۳۰ کیلوبایت',
+          fileUrl: '/downloads/karnameh-plus/karnameh-plus-chrome-v1.5.5.zip',
+          fileName: 'karnameh-plus-chrome-v1.5.5.zip',
+          version: '۱.۵.۵',
+          fileSizeLabel: '۱٬۹۴۴ کیلوبایت',
           isAvailable: true,
           steps: [
             'فایل فشرده (.zip) بسته Chrome را دانلود و در پوشه‌ای ثابت استخراج کنید.',
