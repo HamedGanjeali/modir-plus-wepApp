@@ -38,7 +38,7 @@ function runCurl(args) {
   return spawnSync('curl', args, { encoding: 'utf8' });
 }
 
-function callCpanelFileop(baseUrl, configFile, params) {
+function callCpanelFileop(api2Url, configFile, params) {
   const args = [
     '--silent',
     '--show-error',
@@ -46,19 +46,26 @@ function callCpanelFileop(baseUrl, configFile, params) {
     '--insecure',
     '--config',
     configFile,
+    '--data-urlencode',
+    'cpanel_jsonapi_apiversion=2',
+    '--data-urlencode',
+    'cpanel_jsonapi_module=Fileman',
+    '--data-urlencode',
+    'cpanel_jsonapi_func=fileop',
   ];
   for (const [k, v] of Object.entries(params)) {
     args.push('--data-urlencode', `${k}=${v}`);
   }
-  args.push(`${baseUrl}/Fileman/fileop`);
+  args.push(api2Url);
 
   const res = runCurl(args);
   if (res.status !== 0) {
     throw new Error((res.stderr || res.stdout || `curl exit ${res.status}`).trim());
   }
   const parsed = JSON.parse(res.stdout || '{}');
-  if (!parsed.status) {
-    throw new Error((parsed.errors || ['cPanel fileop failed']).join('; '));
+  const api2Err = parsed?.cpanelresult?.error || parsed?.errors?.[0];
+  if (api2Err || parsed?.cpanelresult?.event?.result === 0) {
+    throw new Error(String(api2Err || 'cPanel fileop failed'));
   }
   return parsed;
 }
@@ -139,15 +146,16 @@ async function main() {
       throw new Error((uploadJson.errors || ['Upload rejected by cPanel']).join('; '));
     }
 
+    const api2Url = `https://${host}:${port}/json-api/cpanel`;
     console.log('[deploy:host] Extracting archive on server...');
-    callCpanelFileop(baseUrl, configFile, {
+    callCpanelFileop(api2Url, configFile, {
       op: 'extract',
       sourcefiles: remoteZip,
       destfiles: remoteDir,
     });
 
     console.log('[deploy:host] Removing temporary archive from server...');
-    callCpanelFileop(baseUrl, configFile, {
+    callCpanelFileop(api2Url, configFile, {
       op: 'unlink',
       sourcefiles: remoteZip,
     });
