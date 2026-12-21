@@ -215,7 +215,7 @@ export const PRODUCTS: ProductDefinition[] = [
           fileUrl: '/downloads/sida-plus/sidayar-firefox-v2.6.0.zip',
           fileName: 'sidayar-firefox-v2.6.0.zip',
           version: '۲.۶.۰',
-          fileSizeLabel: '۹۸۹ کیلوبایت',
+          fileSizeLabel: '۱٬۰۱۵ کیلوبایت',
           isAvailable: true,
           steps: [
             'فایل بسته فایرفاکس (.xpi یا .zip) را دانلود و در یک پوشه ثابت نگه دارید.',
@@ -237,7 +237,7 @@ export const PRODUCTS: ProductDefinition[] = [
           fileUrl: '/downloads/sida-plus/sidayar-edge-v2.6.0.zip',
           fileName: 'sidayar-edge-v2.6.0.zip',
           version: '۲.۶.۰',
-          fileSizeLabel: '۹۸۹ کیلوبایت',
+          fileSizeLabel: '۱٬۰۱۵ کیلوبایت',
           isAvailable: true,
           steps: [
             'فایل فشرده (.zip) بسته Edge را دانلود و در پوشه‌ای ثابت (مثلاً درایو D) استخراج کنید.',
@@ -258,7 +258,7 @@ export const PRODUCTS: ProductDefinition[] = [
           fileUrl: '/downloads/sida-plus/sidayar-chrome-v2.6.0.zip',
           fileName: 'sidayar-chrome-v2.6.0.zip',
           version: '۲.۶.۰',
-          fileSizeLabel: '۹۸۹ کیلوبایت',
+          fileSizeLabel: '۱٬۰۱۵ کیلوبایت',
           isAvailable: true,
           steps: [
             'فایل فشرده (.zip) بسته Chrome را دانلود و در پوشه‌ای ثابت استخراج کنید.',
